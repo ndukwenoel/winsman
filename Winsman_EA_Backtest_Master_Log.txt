@@ -1,0 +1,95 @@
+# WINSMAN EA: STRATEGY COMPARISONS MASTER LOG
+**Date:** 2026-07-09
+**Engine Parameters:** M15 Timeframe (or specify), $10,000 Starting Balance, 0.1 Fixed Lot (or Dynamic Risk).
+**Instruments Tested:** Volatility 75 Index, BTCUSD, XAUUSD, EURJPY, EURUSD, AUDUSD, NZDCAD (6-Month Historical Data)
+
+------------------
+
+## The Core Engine Explained
+The strategy relies on a combination of Trend Channels, OrderBlocks, and Agimat TrendTube indicators. 
+A signal fires when:
+1. Price touches or pierces the Agimat TrendTube (Upper for Sell, Lower for Buy).
+2. A corresponding OrderBlock dot appears (Green for Buy, Red for Sell).
+3. Price interacts with the AutoTrendChannels.
+4. Candle confirmation (Bearish/Bullish sequence) is met.
+
+------------------
+
+## Strategy 1: The Original Baseline (Fixed Lot, Standard TP/SL)
+**Approach:** Hold the 0.1 Lot position until either the Stop Loss or Take Profit (in pips) is hit.
+**Logic:** Assess the raw win rate of the indicator confluence without advanced trade management.
+
+**Results:**
+| Symbol               | Trades | Won | Lost | Win Rate | Net Profit | Drawdown  Return %   |
+|----------------------|--------|-----|------|----------|------------|----------------------|
+| Volatility 75 Index  |        |     |      |          |            |                      |
+| BTCUSD               |        |     |      |          |            |                      |
+| XAUUSD               |        |     |      |          |            |                      |
+| EURJPY               |        |     |      |          |            |                      |
+| EURUSD               |        |     |      |          |            |                      |
+| AUDUSD               |        |     |      |          |            |                      |
+| NZDCAD               |        |     |      |          |            |                      |
+
+**Verdict:** [Fill in post-test analysis here]
+
+------------------
+
+## Strategy 2: Lock Profit Mechanism (Tiered Trailing Stop)
+**Approach:** Use Option B in the EA settings. As profit reaches $100, lock in $50. At $200, lock $100.
+**Logic:** Protect capital by moving stop loss into profit at specific dollar thresholds.
+
+**Results:**
+| Symbol               | Trades | Won | Lost | Win Rate | Net Profit | Drawdown  Return %   |
+|----------------------|--------|-----|------|----------|------------|----------------------|
+| Volatility 75 Index  |        |     |      |          |            |                      |
+| BTCUSD               |        |     |      |          |            |                      |
+| XAUUSD               |        |     |      |          |            |                      |
+| EURJPY               |        |     |      |          |            |                      |
+| EURUSD               |        |     |      |          |            |                      |
+| AUDUSD               |        |     |      |          |            |                      |
+| NZDCAD               |        |     |      |          |            |                      |
+
+**Verdict:** [Fill in post-test analysis here]
+
+------------------
+
+## Strategy 3: Dynamic Lot Sizing + Partial TP (Proposed Addition)
+**Approach:** Risk 2% per trade, scale out 50% at 1.5R, let the rest run.
+**Logic:** Maximize compounding while securing early risk-free trades.
+
+**Results:**
+| Symbol               | Trades | Won | Lost | Win Rate | Net Profit | Drawdown  Return %   |
+|----------------------|--------|-----|------|----------|------------|----------------------|
+| Volatility 75 Index  |        |     |      |          |            |                      |
+| BTCUSD               |        |     |      |          |            |                      |
+| XAUUSD               |        |     |      |          |            |                      |
+| EURJPY               |        |     |      |          |            |                      |
+| EURUSD               |        |     |      |          |            |                      |
+| AUDUSD               |        |     |      |          |            |                      |
+| NZDCAD               |        |     |      |          |            |                      |
+
+**Verdict:** [Fill in post-test analysis here]
+
+------------------
+
+## Time & Session Filtering Matrix (Testing Session Impacts)
+**Approach:** Test the impact of trading only during specific sessions (e.g., London vs. New York) to see if choppy sessions destroy the win rate.
+
+| Scenario             | Trades | Won | Lost | Win Rate | Net Profit | Drawdown  Return %   |
+|----------------------|--------|-----|------|----------|------------|----------------------|
+| All Sessions (24/5)  |        |     |      |          |            |                      |
+| Session 1 Only       |        |     |      |          |            |                      |
+| Session 2 Only       |        |     |      |          |            |                      |
+| No Fridays           |        |     |      |          |            |                      |
+
+**Verdict:** [Fill in post-test analysis here]
+
+------------------
+
+## FAQ: System Behavior in Different Market Environments
+
+**Q: Does the EA perform better in ranging or trending markets?**
+**A:** [Post-test answer]
+
+**Q: How does the Fail-Safe (Dot Price breach) affect the win rate?**
+**A:** [Post-test answer]
